@@ -1,0 +1,13 @@
+# Versions this release was tested and pip-audit-checked against (Python 3.13).
+argon2-cffi==25.1.0
+argon2-cffi-bindings==26.2.0
+av==19.1.0
+cryptography==51.0.1
+numpy==2.5.5
+opencv-contrib-python-headless==5.1.0.95
+requests==2.34.2
+starlette==1.10.0
+streamlit==1.68.0
+streamlit-webrtc==0.79.1
+urllib3==2.8.0
+uvicorn==0.56.0

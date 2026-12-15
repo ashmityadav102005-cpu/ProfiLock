@@ -1,0 +1,21 @@
+[theme]
+base = "light"
+primaryColor = "#1769AA"
+font = "sans serif"
+
+[client]
+toolbarMode = "minimal"
+showErrorDetails = "none"      # never show stack traces or file paths in the browser
+
+[server]
+address = "127.0.0.1"          # the webcam belongs to this computer; do not listen on other interfaces
+headless = true
+enableXsrfProtection = true    # CSRF protection for Streamlit's own POST endpoints
+enableCORS = true
+maxUploadSize = 1              # the app accepts no uploads; keep the limit minimal
+maxMessageSize = 50
+runOnSave = false
+fileWatcherType = "none"
+
+[browser]
+gatherUsageStats = false

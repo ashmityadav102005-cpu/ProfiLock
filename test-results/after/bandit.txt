@@ -1,0 +1,31 @@
+Run started:2026-12-14 17:50:30.346417+00:00
+
+Test results:
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random
+   Location: profilock_alerts/whatsapp.py:146:43
+145	        backoff = min(300, 5 * 2 ** (claim["attempts"] - 1))
+146	        return max(failure.wait, backoff + random.uniform(0, backoff / 5))
+147	
+
+--------------------------------------------------
+
+Code scanned:
+	Total lines of code: 2586
+	Total lines skipped (#nosec): 0
+	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 1
+
+Run metrics:
+	Total issues (by severity):
+		Undefined: 0
+		Low: 1
+		Medium: 0
+		High: 0
+	Total issues (by confidence):
+		Undefined: 0
+		Low: 0
+		Medium: 0
+		High: 1
+Files skipped (0):

@@ -1,0 +1,86 @@
+[main]	INFO	profile include tests: None
+[main]	INFO	profile exclude tests: None
+[main]	INFO	cli include tests: None
+[main]	INFO	cli exclude tests: None
+[main]	INFO	running on Python 3.13.18
+Run started:2026-12-14 10:51:21.231252+00:00
+
+Test results:
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html
+   Location: ./app.py:244:20
+243	        c.execute("INSERT OR IGNORE INTO auth_throttle(username) VALUES(?)", (u,))
+244	        c.execute(f"UPDATE auth_throttle SET {col}={col}+1 WHERE username=?", (u,))
+245	        n = c.execute(f"SELECT {col} FROM auth_throttle WHERE username=?", (u,)).fetchone()[0]
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html
+   Location: ./app.py:245:24
+244	        c.execute(f"UPDATE auth_throttle SET {col}={col}+1 WHERE username=?", (u,))
+245	        n = c.execute(f"SELECT {col} FROM auth_throttle WHERE username=?", (u,)).fetchone()[0]
+246	        if n >= limit:
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html
+   Location: ./app.py:247:24
+246	        if n >= limit:
+247	            c.execute(f"UPDATE auth_throttle SET locked_until=?, {col}=0 WHERE username=?", (time.time() + lock_s, u))
+248	    return n
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html
+   Location: ./app.py:252:20
+251	    with closing(db()) as c, c:
+252	        c.execute(f"UPDATE auth_throttle SET {col}=0 WHERE username=?", (u,))
+253	
+
+--------------------------------------------------
+>> Issue: [B310:blacklist] Audit url open for permitted schemes. Allowing use of file:/ or custom schemes is often unexpected.
+   Severity: Medium   Confidence: High
+   CWE: CWE-22 (https://cwe.mitre.org/data/definitions/22.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b310-urllib-urlopen
+   Location: ./app.py:261:17
+260	        if not p.exists() or _sha(p) != sha:
+261	            try: urllib.request.urlretrieve(url, p)
+262	            except Exception as e: return f"Could not download {p.name}: {e}. Place the file in the 'models' folder."
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random
+   Location: profilock_alerts/whatsapp.py:146:43
+145	        backoff = min(300, 5 * 2 ** (claim["attempts"] - 1))
+146	        return max(failure.wait, backoff + random.uniform(0, backoff / 5))
+147	
+
+--------------------------------------------------
+
+Code scanned:
+	Total lines of code: 2221
+	Total lines skipped (#nosec): 0
+	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 0
+
+Run metrics:
+	Total issues (by severity):
+		Undefined: 0
+		Low: 1
+		Medium: 5
+		High: 0
+	Total issues (by confidence):
+		Undefined: 0
+		Low: 0
+		Medium: 4
+		High: 2
+Files skipped (0):
